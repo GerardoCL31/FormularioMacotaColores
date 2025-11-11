@@ -1,9 +1,33 @@
-<html>
-    <body>
-        <form method='post' enctype='multipart/form-data'>
-            {% csrf_token %}
-            {{ form }}
-            <button type='submit'>Enviar</button>
-        </form>
-    </body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Mascota</title>
+</head>
+
+<body
+{% if request.COOKIES.tema == 'oscuro' %}
+    style="background-color:black; color:white;"
+{% elif request.COOKIES.tema == 'amarillo' %}
+    style="background-color:yellow; color:red;"
+{% else %}
+    style="background-color:white; color:black;"
+{% endif %}
+>
+
+    <!-- 🧭 Header con enlaces -->
+    <header>
+        <a href="{% url 'tema_oscuro' %}">Activar tema oscuro</a> |
+        <a href="{% url 'tema_amarillo' %}">Activar tema amarillo</a> |
+        <a href="{% url 'borra_cookie' %}">Desactivar tema</a>
+    </header>
+
+    <h1>Formulario de Mascota</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar</button>
+    </form>
+
+</body>
 </html>

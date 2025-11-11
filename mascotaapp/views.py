@@ -38,3 +38,23 @@ def mascota_delete(request, pk):
         mascota.delete()
         return redirect('mascota_list')
     return render(request, 'mascotaapp/confirm_delete.html', {})
+
+from django.shortcuts import redirect
+
+
+def tema_oscuro(request):
+    response = redirect('miform')
+    response.set_cookie('tema', 'oscuro')
+    return response
+
+
+def tema_amarillo(request):
+    response = redirect('miform')
+    response.set_cookie('tema', 'amarillo')
+    return response
+
+
+def borra_cookie(request):
+    response = redirect('miform')
+    response.delete_cookie('tema')
+    return response
